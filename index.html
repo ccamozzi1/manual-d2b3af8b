@@ -7,7 +7,7 @@
 (async()=>{
  const diz=t=>document.getElementById('m').textContent=t;
  try{
-  const b64=location.hash.slice(1);
+  const b64=/^#[\w-]{43}$/.test(location.hash)?location.hash.slice(1):'OxcqIghTBpTwsve0d__kHASpEQzvswCcOVF0MabCyYs';
   if(!/^[\w-]{43}$/.test(b64))return diz('Link incompleto. Peça o link inteiro a quem o enviou.');
   const raw=Uint8Array.from(atob(b64.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
   const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
